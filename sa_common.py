@@ -148,6 +148,8 @@ def rotate_SA_array(this_bytes, packet_length=9, previous_file=None):
                 break
         if j >= packet_length:
             raise ValueError('Could not find first ADC packet in file.')
+    else:
+        raise ValueError('Could not find first ADC packet in file.')
     if previous_file and j > 0:
         with open_gzip_or_dat(previous_file) as f:
             f.seek(-packet_length+j, 2)
